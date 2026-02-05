@@ -23,7 +23,7 @@ export const getProducts = async (req: Request, res: Response) => {
 export const createProduct = async (req: Request, res: Response) => {
   try {
     const productData = req.body;
-    console.log(productData)
+    console.log('Datos recibidos para crear producto:', productData);
     const newProduct = await productService.createProductService(productData);
     res.status(201).json({
       success: true,
@@ -31,6 +31,18 @@ export const createProduct = async (req: Request, res: Response) => {
       message: "Producto creado correctamente"
     });
   } catch (error: any) {
+    console.error('Error en createProduct controller:', error.message);
+    
+    // Si es error de validación, devolver el JSON parseado
+    if (error.name === 'ValidationError') {
+      try {
+        const errorResponse = JSON.parse(error.message);
+        return res.status(400).json(errorResponse);
+      } catch (parseError) {
+        // Si no se puede parsear, usar formato estándar
+      }
+    }
+    
     res.status(400).json({
       success: false,
       error: error.message,

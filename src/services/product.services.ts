@@ -33,6 +33,23 @@ export const createProductService = async (productData: any): Promise<Product> =
     const newProduct = await productRepository.createProduct(validatedData);
     return newProduct;
   } catch (error: any) {
+    // Si es error de validación de Zod, formatear mejor el mensaje
+    if (error.name === 'ZodError') {
+      const formattedErrors = error.errors.map((err: any) => ({
+        field: err.path.join('.'),
+        message: err.message,
+        code: err.code
+      }));
+      
+      const validationError = new Error(JSON.stringify({
+        success: false,
+        message: "Errores de validación",
+        errors: formattedErrors
+      }));
+      validationError.name = 'ValidationError';
+      throw validationError;
+    }
+    
     throw new Error(`Service Error - Crear producto: ${error.message}`);
   }
 };

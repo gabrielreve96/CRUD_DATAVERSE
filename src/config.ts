@@ -1,6 +1,9 @@
 import dotenv from "dotenv";
 dotenv.config();
 
+
+type ENTITY_SET = 'crcd7_productoses' | 'proveedores' | 'customers';
+
 interface Config {
     PORT: number;
     NODE_ENV: string;
@@ -11,7 +14,8 @@ interface Config {
     CLIENT_SECRET: string;
     DATAVERSE_URL: string;
     WEBAPI_URL: string;
-    ENTITY_SET: string;
+    ENTITY_SET: ENTITY_SET;
+
 }
 
 // Función para validar variables de entorno requeridas
@@ -53,5 +57,5 @@ export const config: Config = {
     CLIENT_SECRET: process.env.CLIENT_SECRET!,
     DATAVERSE_URL: process.env.DATAVERSE_URL!,
     WEBAPI_URL: process.env.WEBAPI_URL!,
-    ENTITY_SET: process.env.ENTITY_SET!
+    ENTITY_SET: process.env.ENTITY_SET! as ENTITY_SET
 };
